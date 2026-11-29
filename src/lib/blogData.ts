@@ -15,6 +15,20 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "technical-essentials-for-building-a-membership-or-subscription-site",
+    slug: "technical-essentials-for-building-a-membership-or-subscription-site",
+    title: "Technical Essentials for Building a Membership or Subscription Site",
+    metaTitle: "Membership Site Technical Essentials – KenyaAdverts",
+    metaDescription: "Discover the core technical components—payment gateways, user management, content protection, and more—needed to launch a successful membership or subscription website.",
+    excerpt: "A membership or subscription website requires a solid technical foundation, from user authentication to recurring billing. This guide walks you through the essential building blocks and best practices for a reliable, scalable platform.",
+    category: "Web Applications",
+    tags: ["membership site","subscription","web development","payment gateway","user management"],
+    readTime: "9 min",
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    featured: false,
+  },
+  {
     id: "how-to-write-faq-content-that-cuts-support-queries",
     slug: "how-to-write-faq-content-that-cuts-support-queries",
     title: "How to Write FAQ Content That Cuts Support Queries",
