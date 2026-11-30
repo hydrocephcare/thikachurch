@@ -15,6 +15,20 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "monthly-analytics-every-small-business-owner-must-track",
+    slug: "monthly-analytics-every-small-business-owner-must-track",
+    title: "Monthly Analytics Every Small Business Owner Must Track",
+    metaTitle: "Monthly Analytics for Small Biz | KenyaAdverts",
+    metaDescription: "Discover the key analytics small business owners should review each month to boost traffic, sales, and SEO performance. Practical tips from KenyaAdverts.",
+    excerpt: "A quick guide to the five core metrics you need to check every month, with actionable steps to turn data into growth for your small business.",
+    category: "SEO",
+    tags: ["analytics","seo","smallbusiness","monthly","digitalmarketing"],
+    readTime: "9 min",
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    featured: false,
+  },
+  {
     id: "technical-essentials-for-building-a-membership-or-subscription-site",
     slug: "technical-essentials-for-building-a-membership-or-subscription-site",
     title: "Technical Essentials for Building a Membership or Subscription Site",
