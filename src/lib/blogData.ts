@@ -15,6 +15,20 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "how-to-build-trust-online-without-a-physical-shopfront",
+    slug: "how-to-build-trust-online-without-a-physical-shopfront",
+    title: "How to Build Trust Online Without a Physical Shopfront",
+    metaTitle: "Build Online Trust Without a Storefront | KenyaAdverts",
+    metaDescription: "Learn practical steps to earn customer trust online when you lack a brick‑and‑mortar shop, from authentic branding to secure payments and social proof.",
+    excerpt: "Even without a physical store, you can establish credibility by leveraging design, reviews, transparent policies, and reliable service. This guide walks you through each tactic.",
+    category: "Marketing",
+    tags: ["online trust","digital marketing","ecommerce","brand credibility","customer experience"],
+    readTime: "7 min",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    featured: false,
+  },
+  {
     id: "monthly-analytics-every-small-business-owner-must-track",
     slug: "monthly-analytics-every-small-business-owner-must-track",
     title: "Monthly Analytics Every Small Business Owner Must Track",
