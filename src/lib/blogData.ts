@@ -15,6 +15,20 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "email-vs-whatsapp-choosing-the-best-primary-contact-for-kenyan-businesses",
+    slug: "email-vs-whatsapp-choosing-the-best-primary-contact-for-kenyan-businesses",
+    title: "Email vs WhatsApp: Choosing the Best Primary Contact for Kenyan Businesses",
+    metaTitle: "Email vs WhatsApp for Kenyan Sites | KenyaAdverts",
+    metaDescription: "Explore the pros and cons of email and WhatsApp as primary contact channels for Kenyan business websites, and learn how to pick the right one.",
+    excerpt: "A deep dive into email and WhatsApp shows which channel delivers faster responses, higher trust, and better conversion for Kenyan businesses.",
+    category: "Marketing",
+    tags: ["email","whatsapp","customer communication","kenyan business","digital marketing"],
+    readTime: "9 min",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    featured: false,
+  },
+  {
     id: "how-to-build-trust-online-without-a-physical-shopfront",
     slug: "how-to-build-trust-online-without-a-physical-shopfront",
     title: "How to Build Trust Online Without a Physical Shopfront",
