@@ -15,6 +15,20 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "beyond-the-public-site-what-a-school-management-portal-really-delivers",
+    slug: "beyond-the-public-site-what-a-school-management-portal-really-delivers",
+    title: "Beyond the Public Site: What a School Management Portal Really Delivers",
+    metaTitle: "School Management Portal Benefits – KenyaAdverts",
+    metaDescription: "Discover how a school management portal adds real value beyond a simple website, from streamlined admin to engaged parents. Learn what features matter for Kenyan schools.",
+    excerpt: "A school management portal does far more than showcase information online; it centralises data, automates workflows and builds a community for students, staff and parents.",
+    category: "Education Websites",
+    tags: ["school management","education technology","student portal","parent communication","kenyaadverts"],
+    readTime: "9 min",
+    publishedAt: "2026-12-04",
+    updatedAt: "2026-12-04",
+    featured: false,
+  },
+  {
     id: "email-vs-whatsapp-choosing-the-best-primary-contact-for-kenyan-businesses",
     slug: "email-vs-whatsapp-choosing-the-best-primary-contact-for-kenyan-businesses",
     title: "Email vs WhatsApp: Choosing the Best Primary Contact for Kenyan Businesses",
