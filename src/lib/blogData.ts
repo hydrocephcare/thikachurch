@@ -15,6 +15,20 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "how-to-redesign-your-site-without-losing-google-rankings",
+    slug: "how-to-redesign-your-site-without-losing-google-rankings",
+    title: "How to Redesign Your Site Without Losing Google Rankings",
+    metaTitle: "Website Redesign SEO Guide – KenyaAdverts",
+    metaDescription: "Learn a step‑by‑step process to redesign your website while protecting Google rankings. Practical tips from KenyaAdverts for a safe migration.",
+    excerpt: "Redesigning a website doesn’t have to sacrifice your SEO. Follow this detailed roadmap to keep your Google rankings intact during a site overhaul.",
+    category: "SEO",
+    tags: ["seo","website redesign","google rankings","url redirects","on-page seo"],
+    readTime: "9 min",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
+    featured: false,
+  },
+  {
     id: "beyond-the-public-site-what-a-school-management-portal-really-delivers",
     slug: "beyond-the-public-site-what-a-school-management-portal-really-delivers",
     title: "Beyond the Public Site: What a School Management Portal Really Delivers",
