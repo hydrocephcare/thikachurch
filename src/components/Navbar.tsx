@@ -1,79 +1,109 @@
-import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, MessageCircle, CalendarDays, Moon, Sun } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { AnimatePresence, motion } from "framer-motion";
-import { WHATSAPP_URL } from "@/lib/constants";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import Brand from "@/components/Brand";
+import { WHATSAPP_URL } from "@/lib/constants";
+import { serviceMenu } from "@/lib/serviceMenu";
 
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
+const links = [
   { label: "Pricing", href: "/pricing" },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Our work", href: "/portfolio" },
+  { label: "Guides", href: "/blog" },
   { label: "About", href: "/about" },
-  { label: "Blog", href: "/blog" },
-  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [dark, setDark] = useState(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved) return saved === "dark";
-    return document.documentElement.classList.contains("dark");
-  });
-  const location = useLocation();
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  `rounded-md px-3 py-2 text-[0.95rem] font-medium hover:bg-secondary ${isActive ? "text-primary" : ""}`;
 
+export default function Navbar() {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [dark, setDark] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
+  useEffect(() => { setOpen(false); setMenu(false); }, [pathname]);
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const close = (event: Event) => {
+      if (event instanceof KeyboardEvent ? event.key === "Escape" : !menuRef.current?.contains(event.target as Node)) setMenu(false);
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
   }, []);
 
-  useEffect(() => setOpen(false), [location]);
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("theme", next ? "dark" : "light");
+  };
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    localStorage.setItem("theme", dark ? "dark" : "light");
-  }, [dark]);
-
-  const toggleDarkMode = () => setDark(current => !current);
+  const themeButton = (
+    <button type="button" onClick={toggleTheme} className="grid h-11 w-11 place-items-center rounded-md hover:bg-secondary" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
+      {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+    </button>
+  );
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${scrolled ? "glass-strong shadow-sm" : "bg-transparent"}`}>
-      <div className="container mx-auto flex items-center justify-between h-16 px-4 lg:px-8">
-        <Brand compact />
-        <div className="hidden lg:flex items-center gap-0.5">
-          {navLinks.map(link => <Link key={link.href} to={link.href} className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${location.pathname === link.href ? "text-primary bg-primary/8" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}>{link.label}</Link>)}
-        </div>
-        <div className="hidden lg:flex items-center gap-2">
-          <button onClick={toggleDarkMode} className="inline-flex items-center justify-center h-9 w-9 rounded-md border border-border text-foreground hover:bg-muted transition-colors" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Light mode" : "Dark mode"}>
-            {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-          <Button asChild variant="outline" size="sm" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground h-9 text-xs"><Link to="/book-appointment"><CalendarDays className="mr-1.5 h-3.5 w-3.5" />Book a Consultation</Link></Button>
-          <Button asChild size="sm" className="bg-gradient-primary text-primary-foreground hover:opacity-90 h-9 text-xs"><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-1.5 h-3.5 w-3.5" />WhatsApp</a></Button>
-        </div>
-        <div className="lg:hidden flex items-center gap-1">
-          <button onClick={toggleDarkMode} className="text-foreground p-2 rounded-md hover:bg-muted transition-colors" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Light mode" : "Dark mode"}>
-            {dark ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-          <button className="text-foreground p-2" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}>{open ? <X size={22} /> : <Menu size={22} />}</button>
-        </div>
-      </div>
-      <AnimatePresence>
-        {open && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.15 }} className="lg:hidden overflow-hidden glass-strong">
-          <div className="flex flex-col gap-0.5 p-3">
-            {navLinks.map(link => <Link key={link.href} to={link.href} className={`px-3 py-2.5 text-sm font-medium rounded-md ${location.pathname === link.href ? "text-primary bg-primary/8" : "text-muted-foreground hover:text-foreground hover:bg-muted"}`}>{link.label}</Link>)}
-            <div className="flex gap-2 mt-2">
-              <Button asChild size="sm" className="bg-gradient-primary text-primary-foreground flex-1 h-9"><Link to="/book-appointment"><CalendarDays className="mr-1.5 h-3.5 w-3.5" />Book Consultation</Link></Button>
-              <Button asChild size="sm" variant="outline" className="border-primary text-primary flex-1 h-9"><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-1.5 h-3.5 w-3.5" />WhatsApp</a></Button>
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
+      <nav className="wrap flex h-[4.5rem] items-center justify-between gap-4" aria-label="Main">
+        <Brand />
+        <div className="hidden items-center lg:flex">
+          <div ref={menuRef}>
+            <button type="button" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="services-menu" className="flex items-center gap-1 rounded-md px-3 py-2 text-[0.95rem] font-medium hover:bg-secondary">
+              Services <ChevronDown className={`h-4 w-4 transition-transform ${menu ? "rotate-180" : ""}`} />
+            </button>
+            {/* Always in the page so search engines can follow these links. */}
+            <div id="services-menu" className={`absolute inset-x-0 top-full border-b border-border bg-background shadow-lg ${menu ? "" : "hidden"}`}>
+              <div className="wrap grid grid-cols-6 gap-6 py-8">
+                {serviceMenu.map((group) => (
+                  <div key={group.title}>
+                    <p className="font-display text-base font-bold">{group.title}</p>
+                    <ul className="mt-2">
+                      {group.items.map((item) => <li key={item.path}><Link to={item.path} className="block py-1.5 text-[0.95rem] text-muted-foreground hover:text-primary hover:underline">{item.label}</Link></li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <div className="border-t border-border bg-muted"><div className="wrap py-3"><Link to="/services" className="link text-[0.95rem]">See all services</Link></div></div>
             </div>
           </div>
-        </motion.div>}
-      </AnimatePresence>
-    </nav>
+          {links.map((link) => <NavLink key={link.href} to={link.href} className={linkClass}>{link.label}</NavLink>)}
+        </div>
+        <div className="hidden items-center gap-2 lg:flex">
+          {themeButton}
+          <Link to="/order" className="btn-main !min-h-11 !px-5 text-[0.95rem]">Get a quote</Link>
+        </div>
+        <div className="flex items-center lg:hidden">
+          {themeButton}
+          <button type="button" className="grid h-11 w-11 place-items-center rounded-md hover:bg-secondary" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>{open ? <X /> : <Menu />}</button>
+        </div>
+      </nav>
+      {open && (
+        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-background lg:hidden">
+          <div className="wrap py-4">
+            <details className="group border-b border-border">
+              <summary className="flex min-h-12 items-center justify-between text-lg font-semibold">Services <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" /></summary>
+              <div className="grid grid-cols-2 gap-x-5 gap-y-5 pb-5 pt-1">
+                {serviceMenu.map((group) => (
+                  <div key={group.title}>
+                    <p className="font-semibold">{group.title}</p>
+                    {group.items.map((item) => <Link key={item.path} to={item.path} className="block py-2 text-[0.95rem] text-muted-foreground">{item.label}</Link>)}
+                  </div>
+                ))}
+              </div>
+            </details>
+            {links.map((link) => <Link key={link.href} to={link.href} className="flex min-h-12 items-center border-b border-border text-lg font-semibold">{link.label}</Link>)}
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <Link to="/order" className="btn-main !px-3">Get a quote</Link>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-line !px-3">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }

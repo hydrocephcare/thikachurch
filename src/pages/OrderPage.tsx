@@ -1,55 +1,60 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Send, MessageCircle, CheckCircle2, ArrowLeft, CalendarDays } from "lucide-react";
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useToast } from "@/hooks/use-toast";
-import { WHATSAPP_NUMBER, WHATSAPP_ORDER_URL } from "@/lib/constants";
-import { supabase } from "@/integrations/supabase/client";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, useLocation } from "react-router-dom";
+import Seo from "@/components/Seo";
+import { PageHero } from "@/components/blocks";
+import { FormResult, SelectField, TextArea, TextField } from "@/components/form";
+import { WHATSAPP_ORDER_URL } from "@/lib/constants";
+import { breadcrumbSchema } from "@/lib/schema";
+import { saveOrder, whatsappMessage, type FormStatus } from "@/lib/submit";
 
-const initialForm = { name: "", email: "", phone: "", country: "", websiteType: "", budget: "", timeline: "", requirements: "" };
+const crumbs = [{ label: "Home", path: "/" }, { label: "Get a quote", path: "/order" }];
+const empty = { name: "", email: "", phone: "", country: "", websiteType: "", budget: "", timeline: "", requirements: "" };
+const types: [string, string][] = [["Business Website", "Business website"], ["E-Commerce", "Online shop"], ["Church or Organisation", "Church or organisation"], ["School or Education", "School or education"], ["Portfolio or Personal Brand", "Portfolio or personal brand"], ["Custom Web Application", "Custom web application"], ["Marketplace", "Marketplace or classifieds"], ["Landing Page", "Landing page"], ["Website Improvement", "Improve an existing website"], ["Other", "Something else"]];
+const budgets: [string, string][] = [["Under KES 10,000", "Under KES 10,000"], ["KES 10,000 - 25,000", "KES 10,000 to 25,000"], ["KES 25,000 - 50,000", "KES 25,000 to 50,000"], ["KES 50,000 - 100,000", "KES 50,000 to 100,000"], ["KES 100,000+", "Over KES 100,000"], ["Not sure", "Not sure yet"]];
+const timelines: [string, string][] = [["ASAP", "As soon as possible"], ["1-2 weeks", "1 to 2 weeks"], ["2-4 weeks", "2 to 4 weeks"], ["1-2 months", "1 to 2 months"], ["Flexible", "I am flexible"]];
 
 export default function OrderPage() {
-  const { toast } = useToast();
-  const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState(initialForm);
-  const set = (key: keyof typeof initialForm, value: string) => setForm(prev => ({ ...prev, [key]: value }));
+  const { state } = useLocation();
+  const [form, setForm] = useState(empty);
+  const [status, setStatus] = useState<FormStatus>("idle");
+  // Choices carried over from the homepage planner.
+  useEffect(() => { if (state?.websiteType) setForm((current) => ({ ...current, websiteType: state.websiteType, requirements: current.requirements || state.requirements || "" })); }, [state]);
+  const field = (key: keyof typeof empty, maxLength?: number) => ({ name: key, value: form[key], maxLength, onChange: (event: { target: { value: string } }) => setForm({ ...form, [key]: event.target.value }) });
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name.trim() || !form.phone.trim() || !form.websiteType) {
-      toast({ title: "A few details are missing", description: "Please add your name, WhatsApp/phone and project type.", variant: "destructive" });
-      return;
-    }
-    setLoading(true);
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    setStatus("sending");
     try {
-      const { error } = await supabase.from("order_requests").insert({ name: form.name.trim().slice(0, 100), email: form.email.trim().slice(0, 100) || null, phone: form.phone.trim().slice(0, 20), country: form.country.trim().slice(0, 50) || null, website_type: form.websiteType, budget: form.budget || null, timeline: form.timeline || null, requirements: form.requirements.trim().slice(0, 1000) || null });
-      if (error) throw error;
-      toast({ title: "Request received", description: "Thanks! We'll review your project and get back to you." });
-      setForm(initialForm);
-    } catch {
-      const lines = ["Hi! I'd like to discuss a website project.", "", `Name: ${form.name.trim().slice(0, 100)}`, `Phone: ${form.phone.trim().slice(0, 20)}`, form.email && `Email: ${form.email.trim().slice(0, 100)}`, form.country && `Country: ${form.country.trim().slice(0, 50)}`, `Project: ${form.websiteType}`, form.budget && `Budget: ${form.budget}`, form.timeline && `Timeline: ${form.timeline}`, form.requirements && `Requirements: ${form.requirements.trim().slice(0, 1000)}`].filter(Boolean).join("\n");
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`, "_blank");
-      toast({ title: "Opening WhatsApp", description: "You can complete the enquiry directly in WhatsApp." });
-    } finally { setLoading(false); }
+      await saveOrder({ name: form.name.trim(), email: form.email.trim() || null, phone: form.phone.trim(), country: form.country.trim() || null, website_type: form.websiteType, budget: form.budget || null, timeline: form.timeline || null, requirements: form.requirements.trim() || null });
+      setForm(empty);
+      setStatus("sent");
+    } catch { setStatus("failed"); }
   };
 
-  return <>
-    <section className="pt-32 pb-14 bg-muted/20"><div className="container mx-auto px-4 lg:px-8 max-w-5xl"><Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary"><ArrowLeft className="h-4 w-4" /> Back home</Link><motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="mt-8 max-w-3xl"><span className="text-sm font-semibold text-primary uppercase tracking-widest">Start a project</span><h1 className="mt-3 text-4xl md:text-6xl font-display font-extrabold">Tell us what you want to <span className="text-gradient-primary">build.</span></h1><p className="mt-5 text-lg text-muted-foreground">Business website, online shop, school, organisation, portfolio or custom web application — give us the basics and we'll help shape the project.</p></motion.div></div></section>
-    <section className="py-16 pb-24"><div className="container mx-auto px-4 lg:px-8 max-w-5xl grid lg:grid-cols-[1fr_320px] gap-8 items-start">
-      <form onSubmit={handleSubmit} className="bg-card rounded-2xl p-6 md:p-8 border border-border space-y-6 shadow-sm">
-        <div><h2 className="text-xl font-display font-bold">Project enquiry</h2><p className="mt-1 text-sm text-muted-foreground">Tell us about the project and we'll discuss the scope with you.</p></div>
-        <div className="grid sm:grid-cols-2 gap-4"><div><label className="text-sm font-medium mb-2 block">Name *</label><Input required placeholder="Your name" value={form.name} onChange={e => set("name", e.target.value)} maxLength={100} /></div><div><label className="text-sm font-medium mb-2 block">WhatsApp / Phone *</label><Input required placeholder="+254 7XX XXX XXX" value={form.phone} onChange={e => set("phone", e.target.value)} maxLength={20} /></div></div>
-        <div className="grid sm:grid-cols-2 gap-4"><div><label className="text-sm font-medium mb-2 block">Email</label><Input type="email" placeholder="you@example.com" value={form.email} onChange={e => set("email", e.target.value)} maxLength={100} /></div><div><label className="text-sm font-medium mb-2 block">Country</label><Input placeholder="Kenya" value={form.country} onChange={e => set("country", e.target.value)} maxLength={50} /></div></div>
-        <div><label className="text-sm font-medium mb-2 block">What are you building? *</label><Select value={form.websiteType} onValueChange={v => set("websiteType", v)}><SelectTrigger><SelectValue placeholder="Choose a project type" /></SelectTrigger><SelectContent><SelectItem value="Business Website">Business Website</SelectItem><SelectItem value="E-Commerce">E-Commerce / Online Shop</SelectItem><SelectItem value="Church or Organisation">Church / Organisation</SelectItem><SelectItem value="School or Education">School / Education</SelectItem><SelectItem value="Portfolio or Personal Brand">Portfolio / Personal Brand</SelectItem><SelectItem value="Custom Web Application">Custom Web Application / System</SelectItem><SelectItem value="Marketplace">Marketplace / Classifieds Platform</SelectItem><SelectItem value="Landing Page">Landing Page</SelectItem><SelectItem value="Website Improvement">Improve an Existing Website</SelectItem><SelectItem value="Other">Other</SelectItem></SelectContent></Select></div>
-        <div className="grid sm:grid-cols-2 gap-4"><div><label className="text-sm font-medium mb-2 block">Budget (optional)</label><Select value={form.budget} onValueChange={v => set("budget", v)}><SelectTrigger><SelectValue placeholder="Tell us your range" /></SelectTrigger><SelectContent><SelectItem value="Under KES 10,000">Under KES 10,000</SelectItem><SelectItem value="KES 10,000 - 25,000">KES 10,000 – 25,000</SelectItem><SelectItem value="KES 25,000 - 50,000">KES 25,000 – 50,000</SelectItem><SelectItem value="KES 50,000 - 100,000">KES 50,000 – 100,000</SelectItem><SelectItem value="KES 100,000+">KES 100,000+</SelectItem><SelectItem value="Not sure">Not sure — discuss with me</SelectItem></SelectContent></Select></div><div><label className="text-sm font-medium mb-2 block">When do you need it?</label><Select value={form.timeline} onValueChange={v => set("timeline", v)}><SelectTrigger><SelectValue placeholder="Choose timeline" /></SelectTrigger><SelectContent><SelectItem value="ASAP">ASAP</SelectItem><SelectItem value="1-2 weeks">1–2 weeks</SelectItem><SelectItem value="2-4 weeks">2–4 weeks</SelectItem><SelectItem value="1-2 months">1–2 months</SelectItem><SelectItem value="Flexible">Flexible</SelectItem></SelectContent></Select></div></div>
-        <div><label className="text-sm font-medium mb-2 block">Tell us about the project</label><Textarea placeholder="What should the website do? Do you already have a domain, logo, content, products or a reference website?" value={form.requirements} onChange={e => set("requirements", e.target.value)} rows={6} maxLength={1000} /></div>
-        <Button type="submit" size="lg" disabled={loading} className="w-full bg-gradient-primary text-primary-foreground h-12"><Send className="mr-2 h-4 w-4" />{loading ? "Sending..." : "Send Project Enquiry"}</Button><p className="text-xs text-center text-muted-foreground">We use your details only to respond to your project enquiry.</p>
-      </form>
-      <aside className="space-y-4 lg:sticky lg:top-24"><div className="p-6 rounded-2xl border border-primary/20 bg-primary/5"><h3 className="font-display font-bold text-lg">Want to talk first?</h3><p className="mt-2 text-sm text-muted-foreground">Book a consultation and choose a date and time that works for you.</p><Button asChild className="mt-5 w-full bg-gradient-primary"><Link to="/book-appointment"><CalendarDays className="mr-2 h-4 w-4" />Book a Consultation</Link></Button></div><div className="p-6 rounded-2xl border border-border bg-card"><h3 className="font-display font-bold">Or use WhatsApp</h3><p className="mt-2 text-sm text-muted-foreground">If you prefer a quick conversation, send your project details directly.</p><Button asChild className="mt-5 w-full bg-[#25D366] hover:bg-[#25D366]/90 text-white"><a href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" />Chat on WhatsApp</a></Button></div><div className="p-6 rounded-2xl border border-border bg-card"><h3 className="font-display font-bold">What happens next?</h3><div className="mt-4 space-y-4">{["We review your requirements", "We discuss scope and features", "We agree on the project direction", "We start once everything is clear"].map((item, i) => <div key={item} className="flex gap-3 text-sm"><span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shrink-0">{i + 1}</span><span className="text-muted-foreground">{item}</span></div>)}</div></div><div className="flex flex-wrap gap-3 text-xs text-muted-foreground">{["Mobile-first", "SEO-ready", "M-Pesa options", "Direct support"].map(x => <span key={x} className="flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-primary" />{x}</span>)}</div></aside>
-    </div></section>
-  </>;
+  return (
+    <>
+      <Seo title="Get a Website Quote in Kenya | KenyaAdverts" description="Tell us about your website, online shop or web application and get a clear scope and price. Free quote, with no obligation." path="/order" jsonLd={[breadcrumbSchema(crumbs)]} />
+      <PageHero crumbs={crumbs} title="Get a quote" intro="Give us the basics. Only your name, phone number and project type are needed." />
+      <section className="band">
+        <div className="wrap grid items-start gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+          <form onSubmit={submit} className="space-y-5">
+            <h2 className="sr-only">Project details</h2>
+            <div className="grid gap-5 sm:grid-cols-2"><TextField label="Your name" autoComplete="name" {...field("name", 100)} /><TextField label="Phone or WhatsApp" type="tel" autoComplete="tel" placeholder="07XX XXX XXX" {...field("phone", 20)} /></div>
+            <SelectField label="What do you need?" placeholder="Choose a project type" options={types} {...field("websiteType")} />
+            <TextArea label="Tell us about it" optional placeholder="What should the site do? Do you already have a domain, logo or photos?" {...field("requirements", 1000)} />
+            <div className="grid gap-5 sm:grid-cols-2"><SelectField label="Budget" optional placeholder="Choose a range" options={budgets} {...field("budget")} /><SelectField label="When do you need it?" optional placeholder="Choose a time" options={timelines} {...field("timeline")} /></div>
+            <div className="grid gap-5 sm:grid-cols-2"><TextField label="Email" type="email" autoComplete="email" optional {...field("email", 100)} /><TextField label="Country" autoComplete="country-name" optional placeholder="Kenya" {...field("country", 50)} /></div>
+            <button type="submit" disabled={status === "sending"} className="btn-main w-full sm:w-auto">{status === "sending" ? "Sending" : "Send my request"}</button>
+            <FormResult status={status} success="Request received. We will review it and contact you." whatsappUrl={whatsappMessage("Hi, I'd like a quote for a website.", { Name: form.name, Phone: form.phone, Email: form.email, Country: form.country, Project: form.websiteType, Budget: form.budget, Timeline: form.timeline, Details: form.requirements })} />
+            <p className="text-sm text-muted-foreground">We use your details only to reply to you. See our <Link to="/privacy" className="underline">privacy page</Link>.</p>
+          </form>
+          <aside className="rounded-lg border border-border bg-muted p-7">
+            <h2 className="text-xl font-bold">What happens next</h2>
+            <ol className="mt-4 list-decimal space-y-2.5 pl-5 marker:font-bold marker:text-primary"><li>We read your request.</li><li>We ask about anything unclear.</li><li>You get a written scope and price.</li><li>Work starts once you agree.</li></ol>
+            <p className="mt-7 border-t border-border pt-6">Rather talk? <a href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer" className="link">Message us on WhatsApp</a> or <Link to="/book-appointment" className="link">book a call</Link>.</p>
+          </aside>
+        </div>
+      </section>
+    </>
+  );
 }

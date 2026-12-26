@@ -186,6 +186,7 @@ function validateArticle(article) {
   for (const [i, section] of (article.sections ?? []).entries()) {
     if (!section.heading) errors.push(`section ${i} missing heading`);
     if (!Array.isArray(section.paragraphs) || section.paragraphs.length < 1) errors.push(`section ${i} missing paragraphs`);
+    for (const text of [...(section.paragraphs ?? []), ...(section.bullets ?? [])]) if (typeof text !== "string" || text.trim().length < 5 || /\n|\*\*/.test(text)) errors.push(`section ${i} has malformed text`);
   }
 
   return { valid: errors.length === 0, errors, wordCount };

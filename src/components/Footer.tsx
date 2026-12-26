@@ -1,57 +1,39 @@
 import { Link } from "react-router-dom";
-import { MessageCircle, Phone, Mail, MapPin, ArrowUpRight, CalendarDays } from "lucide-react";
-import { WHATSAPP_URL, PHONE_DISPLAY } from "@/lib/constants";
 import Brand from "@/components/Brand";
+import { EMAIL, PHONE_DISPLAY, WHATSAPP_NUMBER, WHATSAPP_URL } from "@/lib/constants";
+import { cityPages } from "@/lib/cityPages";
+import { CHURCH_PATH } from "@/lib/routes";
 
-const footerLinks = {
-  Company: [
-    { label: "About Us", href: "/about" },
-    { label: "Portfolio", href: "/portfolio" },
-    { label: "Services", href: "/services" },
-    { label: "Book a Consultation", href: "/book-appointment" },
-    { label: "Contact", href: "/contact" },
-  ],
-  Services: [
-    { label: "Business Websites", href: "/services" },
-    { label: "E-Commerce", href: "/services" },
-    { label: "Church & Organisations", href: "/services" },
-    { label: "Schools & Education", href: "/services" },
-    { label: "Custom Web Apps", href: "/services" },
-  ],
-  Resources: [
-    { label: "Blog", href: "/blog" },
-    { label: "Knowledge Bank", href: "/knowledge-bank" },
-    { label: "Start a Project", href: "/order" },
-    { label: "FAQ", href: "/faq" },
-    { label: "Case Studies", href: "/portfolio" },
-  ],
-};
+const columns = [
+  { title: "Popular services", links: [["Business websites", "/business-website-design-kenya"], ["Online shops", "/ecommerce-website-design-kenya"], ["School websites", "/school-website-design-kenya"], ["Church websites", CHURCH_PATH], ["Web applications", "/custom-web-application-development-kenya"], ["Website redesign", "/website-redesign-worldwide"], ["All services", "/services"]] },
+  { title: "Where we work", links: [...Object.entries(cityPages).map(([slug, city]) => [`Web design in ${city.name}`, `/${slug}`]), ["Outside Kenya", "/website-design-worldwide"]] },
+  { title: "Company", links: [["About", "/about"], ["Our work", "/portfolio"], ["Pricing", "/pricing"], ["Guides", "/blog"], ["Questions", "/faq"], ["Book a call", "/book-appointment"], ["Contact", "/contact"]] },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-muted/30 border-t border-border">
-      <div className="container mx-auto px-4 lg:px-8 py-20">
-        <div className="grid lg:grid-cols-5 gap-12">
-          <div className="lg:col-span-2">
-            <Brand />
-            <p className="mt-4 text-muted-foreground text-sm leading-relaxed max-w-sm">KenyaAdverts designs and develops websites and digital products for businesses, organisations and individuals in Kenya — from business websites and online stores to custom web applications.</p>
-            <p className="mt-2 text-xs text-muted-foreground">Online at KenyaAdverts.co.ke</p>
-            <div className="mt-6 flex flex-col gap-3">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"><MessageCircle className="h-4 w-4" />WhatsApp: {PHONE_DISPLAY}</a>
-              <span className="flex items-center gap-2 text-sm text-muted-foreground"><Phone className="h-4 w-4" />{PHONE_DISPLAY}</span>
-              <span className="flex items-center gap-2 text-sm text-muted-foreground"><Mail className="h-4 w-4" />hello@kenyaadverts.co.ke</span>
-              <span className="flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="h-4 w-4" />Kenya · Serving clients nationwide</span>
-            </div>
-            <ButtonLikeBooking />
-          </div>
-          {Object.entries(footerLinks).map(([title, links]) => <div key={title}><h3 className="font-display font-bold text-foreground mb-4 text-base">{title}</h3><div className="flex flex-col gap-2.5">{links.map(link => <Link key={link.label} to={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 group">{link.label}<ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" /></Link>)}</div></div>)}
+    <footer className="border-t border-border bg-muted">
+      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_0.8fr]">
+        <div>
+          <Brand />
+          <p className="mt-4 max-w-xs text-muted-foreground">Websites, online shops and web applications for businesses and organisations across Kenya.</p>
+          <ul className="mt-5 space-y-1">
+            <li><a className="inline-block py-1 hover:underline" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp {PHONE_DISPLAY}</a></li>
+            <li><a className="inline-block py-1 hover:underline" href={`tel:+${WHATSAPP_NUMBER}`}>Call {PHONE_DISPLAY}</a></li>
+            <li><a className="inline-block py-1 hover:underline" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          </ul>
         </div>
-        <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4"><p className="text-xs text-muted-foreground">© {new Date().getFullYear()} KenyaAdverts.co.ke. All rights reserved.</p><div className="flex gap-6 text-xs text-muted-foreground"><span>Privacy Policy</span><span>Terms of Service</span></div></div>
+        {columns.map((column) => (
+          <div key={column.title}>
+            <h2 className="text-base font-bold">{column.title}</h2>
+            <ul className="mt-3">{column.links.map(([label, href]) => <li key={href}><Link to={href} className="inline-block py-1.5 text-muted-foreground hover:text-foreground hover:underline">{label}</Link></li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div className="wrap flex flex-wrap justify-between gap-3 border-t border-border py-6 text-sm text-muted-foreground">
+        <p>© {new Date().getFullYear()} KenyaAdverts</p>
+        <Link to="/privacy" className="hover:underline">Privacy</Link>
       </div>
     </footer>
   );
-}
-
-function ButtonLikeBooking() {
-  return <Link to="/book-appointment" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity"><CalendarDays className="h-4 w-4" />Book a consultation</Link>;
 }

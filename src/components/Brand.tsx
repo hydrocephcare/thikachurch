@@ -1,24 +1,14 @@
 import { Link } from "react-router-dom";
 
-interface BrandProps {
-  compact?: boolean;
-  className?: string;
-}
-
-export default function Brand({ compact = false, className = "" }: BrandProps) {
+export default function Brand() {
   return (
-    <Link to="/" className={`inline-flex items-center gap-2.5 ${className}`} aria-label="KenyaAdverts home">
-      <span className="relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-primary via-blue-500 to-cyan-400 shadow-sm">
-        <span className="absolute left-[9px] top-[8px] h-5 w-1.5 -skew-x-[24deg] rounded-full bg-white" />
-        <span className="absolute right-[9px] top-[8px] h-5 w-1.5 -skew-x-[24deg] rounded-full bg-white/90" />
-        <span className="absolute left-[15px] top-[9px] h-5 w-1.5 rotate-[-34deg] rounded-full bg-white" />
-      </span>
-      <span className="leading-none">
-        <span className="block font-display text-lg font-extrabold tracking-tight text-foreground">
-          Kenya<span className="text-primary">Adverts</span>
-        </span>
-        {!compact && <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">Design · Develop · Scale</span>}
-      </span>
+    <Link to="/" className="inline-flex items-center gap-2.5" aria-label="KenyaAdverts home">
+      <svg viewBox="0 0 32 32" className="h-8 w-8 shrink-0" aria-hidden="true">
+        <rect width="32" height="32" rx="7" className="fill-primary" />
+        <path d="M9 7h4.6v7.1L19.8 7h5.6l-7.5 8.4L25.8 25H20l-6.4-8.3V25H9z" className="fill-primary-foreground" />
+        <circle cx="25" cy="7.5" r="2.6" className="fill-highlight" />
+      </svg>
+      <span className="font-display text-xl font-bold tracking-tight">KenyaAdverts</span>
     </Link>
   );
 }
