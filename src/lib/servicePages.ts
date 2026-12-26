@@ -266,7 +266,7 @@ export const servicePages: Record<string, ServicePage> = {
       },
       {
         q: "Do you have experience with education platforms specifically?",
-        a: "Yes, Ompath Study, our medical education platform, and KCSE Resource Hub, a study resource site, are both live projects in our portfolio built for education audiences specifically."
+        a: "Yes, Ompath Study, our medical education platform, and Azani KCSE Guide, a study resource site, are both live projects in our portfolio built for education audiences specifically."
       },
       {
         q: "Can the site later grow into a student/parent portal with logins?",
@@ -274,7 +274,7 @@ export const servicePages: Record<string, ServicePage> = {
       },
       {
         q: "Do you have real examples of education sites you've built?",
-        a: "Yes, Ompath Study (a medical education platform with study notes, MCQs and flashcards) and KCSE Resource Hub (study materials and guides) are both live projects in our portfolio."
+        a: "Yes, Ompath Study (a medical education platform with study notes, MCQs and flashcards) and Azani KCSE Guide (study materials and guides) are both live projects in our portfolio."
       }
     ],
     projects: [
@@ -570,10 +570,7 @@ export const servicePages: Record<string, ServicePage> = {
         a: "Generally yes, where those tools expose an API, we've built integrations spanning Supabase, Firebase and various third-party services. Tell us what you're already using and we'll confirm feasibility before quoting."
       }
     ],
-    projects: [
-      "ompath-study",
-      "avant-cinema"
-    ],
+    projects: ["ompath-study", "avant-cinema", "anki-card-maker"],
     guides: [
       "custom-web-applications",
       "what-a-custom-dashboard-replaces-in-a-growing-business",
@@ -617,7 +614,7 @@ export const servicePages: Record<string, ServicePage> = {
         a: "Either, depending on need, Django's built-in admin is excellent for internal/operational use, while a public-facing dashboard usually gets a custom-built interface matching your site's design instead."
       }
     ],
-    projects: [],
+    projects: ["anki-card-maker"],
     guides: [
       "custom-web-applications",
       "what-a-custom-dashboard-replaces-in-a-growing-business",

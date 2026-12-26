@@ -11,6 +11,36 @@
       "permanent": true
     },
     {
+      "source": "/blog/freelancing-kenya-find-clients-kenyaadvert",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/matatu-business-kenya-buy-finance-psv",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/church-live-streaming-kenya",
+      "destination": "/church-website-design-kenya",
+      "permanent": true
+    },
+    {
+      "source": "/blog/church-website-guide-2026",
+      "destination": "/church-website-design-kenya",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mpesa-church-donations-setup-guide",
+      "destination": "/church-website-design-kenya",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-much-should-a-small-business-website-really-cost",
+      "destination": "/blog/how-much-should-a-small-business-website-really-cost-in-kenya",
+      "permanent": true
+    },
+    {
       "source": "/blog/best-free-website-to-post-ads-in-kenya-2026",
       "destination": "/blog",
       "permanent": true

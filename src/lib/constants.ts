@@ -5,6 +5,7 @@ import portfolioKcse from "@/assets/portfolio-kcse.webp";
 import portfolioKenyaAdvertsCom from "@/assets/portfolio-kenyaadverts-com.webp";
 import portfolioKenyaAdvertsCoke from "@/assets/portfolio-kenyaadverts-coke.webp";
 import portfolioOmpath from "@/assets/portfolio-ompathstudy.webp";
+import portfolioAnki from "@/assets/portfolio-anki-card-maker.webp";
 import portfolioAvantCinema from "@/assets/portfolio-avantcinema.webp";
 
 export const WHATSAPP_NUMBER = "254115475543";
@@ -72,6 +73,16 @@ export const portfolioProjects: PortfolioProject[] = [
     url: "https://ompathstudy.com",
     tags: ["Education", "Medical", "MCQ Bank", "Learning Platform"],
     image: portfolioOmpath,
+    status: "completed",
+  },
+  {
+    id: "anki-card-maker",
+    title: "Anki Card Maker",
+    category: "Software & Education",
+    description: "A free Windows app that turns lecture PDFs, slides and notes into Anki flashcards with AI, plus the website where students download it.",
+    url: "https://www.ompathstudy.com/anki-card-maker",
+    tags: ["Software", "Windows App", "AI", "Education"],
+    image: portfolioAnki,
     status: "completed",
   },
   {

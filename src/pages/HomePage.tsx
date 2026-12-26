@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
+import Showcase from "@/components/Showcase";
 import ProjectPlanner from "@/components/ProjectPlanner";
-import { Actions, BrowserFrame, CtaBand, FaqSection, GuideList, PriceTable, ProjectCard, SectionHead, ServiceRows } from "@/components/blocks";
+import { Actions, CtaBand, FaqSection, GuideList, PriceTable, ProjectCard, SectionHead, ServiceRows } from "@/components/blocks";
 import { portfolioProjects, projectById } from "@/lib/constants";
 import { getBlogPostBySlug } from "@/lib/blogData";
 import { cityPages } from "@/lib/cityPages";
@@ -9,7 +10,7 @@ import { serviceMenu } from "@/lib/serviceMenu";
 import { faqSchema, organizationSchema, websiteSchema } from "@/lib/schema";
 import { homeFaqs } from "@/lib/faqs";
 
-const heroProjects = ["avant-cinema", "ompath-study"].map(projectById);
+const heroProjects = ["avant-cinema", "ompath-study", "anki-card-maker", "azani-isp", "kcse-azani"].map(projectById);
 const shown = ["kenyaadverts-com", "mku-cu", "medlife-echos"].map(projectById);
 const mainServices = ["/business-website-design-kenya", "/ecommerce-website-design-kenya", "/school-website-design-kenya", "/church-website-design-kenya", "/marketplace-website-development-kenya", "/custom-web-application-development-kenya", "/video-streaming-website-kenya", "/website-redesign-worldwide"];
 const allServices = serviceMenu.flatMap((group) => group.items);
@@ -47,10 +48,7 @@ export default function HomePage() {
             <Actions className="mt-8" />
             <p className="mt-6 text-muted-foreground">Prefer to see prices? <Link to="/pricing" className="link">Compare what each package includes</Link></p>
           </div>
-          <div className="relative pb-14 sm:pb-20 lg:-mr-24">
-            <BrowserFrame project={heroProjects[0]} eager className="ml-[12%] shadow-xl" />
-            <BrowserFrame project={heroProjects[1]} eager className="absolute bottom-0 left-0 w-[58%] shadow-xl" />
-          </div>
+          <Showcase projects={heroProjects} />
         </div>
       </section>
 
