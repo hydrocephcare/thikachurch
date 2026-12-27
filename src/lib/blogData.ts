@@ -15,6 +15,20 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "website-design-prices-in-kenya-what-changes-the-quote",
+    slug: "website-design-prices-in-kenya-what-changes-the-quote",
+    title: "Website design prices in Kenya: what changes the quote",
+    metaTitle: "KenyaAdverts guide: website design prices in Kenya",
+    metaDescription: "Discover what really influences website design Kenya prices, from project scope to technical needs, and learn how to plan a realistic budget.",
+    excerpt: "A clear breakdown of the key elements that affect website design quotes in Kenya, helping you budget wisely and avoid surprises.",
+    category: "Pricing & Planning",
+    tags: ["website design","pricing","kenya","web development","planning"],
+    readTime: "9 min",
+    publishedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    featured: false,
+  },
+  {
     id: "how-to-redesign-your-site-without-losing-google-rankings",
     slug: "how-to-redesign-your-site-without-losing-google-rankings",
     title: "How to Redesign Your Site Without Losing Google Rankings",
