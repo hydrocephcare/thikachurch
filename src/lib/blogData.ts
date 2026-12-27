@@ -15,6 +15,20 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "domain-registration-in-kenya-coke-or-com-what-to-check-before-you-buy",
+    slug: "domain-registration-in-kenya-coke-or-com-what-to-check-before-you-buy",
+    title: "Domain registration in Kenya: .co.ke or .com – what to check before you buy",
+    metaTitle: "Domain registration in Kenya: .co.ke vs .com | KenyaAdverts",
+    metaDescription: "Learn the differences between .co.ke and .com, the legal steps, registrar tips, and ongoing management to secure the right Kenyan domain.",
+    excerpt: "A practical guide that walks you through choosing .co.ke or .com, the paperwork you need, how to pick a trustworthy registrar, and what to do after you buy.",
+    category: "Planning",
+    tags: ["domain","kenya","registration",".co.ke",".com"],
+    readTime: "9 min",
+    publishedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    featured: false,
+  },
+  {
     id: "how-to-redesign-your-site-without-losing-google-rankings",
     slug: "how-to-redesign-your-site-without-losing-google-rankings",
     title: "How to Redesign Your Site Without Losing Google Rankings",
