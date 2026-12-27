@@ -15,6 +15,20 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "what-the-daraja-api-does-for-business-owners",
+    slug: "what-the-daraja-api-does-for-business-owners",
+    title: "What the Daraja API Does for Business Owners",
+    metaTitle: "Daraja API Explained for Business Owners | KenyaAdverts",
+    metaDescription: "Learn how Kenya’s Daraja API enables secure mobile payments, what features matter to merchants, and how to integrate it for your e‑commerce store.",
+    excerpt: "A clear guide for Kenyan business owners on what the Daraja API does, its key components, and steps to get it working in your online shop.",
+    category: "E-Commerce",
+    tags: ["daraja","api","e-commerce","mobile payments","kenya","business"],
+    readTime: "5 min",
+    publishedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    featured: false,
+  },
+  {
     id: "domain-registration-in-kenya-coke-or-com-what-to-check-before-you-buy",
     slug: "domain-registration-in-kenya-coke-or-com-what-to-check-before-you-buy",
     title: "Domain registration in Kenya: .co.ke or .com? What to check before you buy",
