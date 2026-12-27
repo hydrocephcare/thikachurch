@@ -184,5 +184,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "guide-draft/*": false
+    }
+  }
 }

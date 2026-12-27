@@ -300,7 +300,7 @@ async function main() {
     excerpt: ${JSON.stringify(article.excerpt)},
     category: ${JSON.stringify(nextTopic.category)},
     tags: ${JSON.stringify(article.tags)},
-    readTime: ${JSON.stringify(article.readTime || "7 min")},
+    readTime: "${Math.max(2, Math.round(validation.wordCount / 200))} min",
     publishedAt: "${today}",
     updatedAt: "${today}",
     featured: false,
@@ -310,6 +310,12 @@ async function main() {
     /export const blogPosts: BlogPost\[\] = \[\n/,
     `export const blogPosts: BlogPost[] = [\n${newPostEntry}`
   );
+
+  // A readable copy for the approval issue opened by the workflow.
+  if (process.env.DRAFT_PATH) {
+    const body = article.sections.flatMap((x) => [`## ${x.heading}`, ...x.paragraphs, ...(x.bullets?.length ? [x.bullets.map((b) => `- ${b}`).join("\n")] : [])]);
+    await writeFile(process.env.DRAFT_PATH, [`# ${article.title}`, `*Google description: ${article.metaDescription}*`, article.intro, ...body, article.conclusion].join("\n\n") + "\n");
+  }
 
   // --- Append to blogContent.tsx ---
   const sectionsLiteral = article.sections
