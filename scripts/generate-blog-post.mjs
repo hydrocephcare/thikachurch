@@ -69,8 +69,6 @@ const TOPIC_POOL = [
   // Leave out searches a service, town or pricing page already targets, or the two compete.
   // Added December 2026 from Google's own search suggestions for Kenya. "search" is the phrase people type.
   { topic: "Domain registration in Kenya: .co.ke or .com, and what to check before you buy", search: "domain registration in kenya", category: "Planning" },
-  { topic: "What the Daraja API does, explained for business owners", search: "daraja api", category: "E-Commerce" },
-  { topic: "M-Pesa STK Push on a website: how checkout works for the customer", search: "mpesa website integration", category: "E-Commerce" },
   { topic: "How to start an online store in Kenya, step by step", search: "how to start an online store in kenya", category: "E-Commerce" },
   { topic: "Website or Facebook page: which one a Kenyan business needs first", search: "website or facebook page for business", category: "Business Websites" },
   { topic: "What website maintenance covers and how to compare quotes in Kenya", search: "website maintenance cost in kenya", category: "Pricing & Planning" },
@@ -158,6 +156,7 @@ Requirements:
 - Where naturally relevant, mention that KenyaAdverts builds this kind of thing and can be reached on WhatsApp, but don't force it into every section - at most 1-2 natural mentions.
 - Plain text only in every string: no markdown, no line breaks, no lists inside paragraphs. Put lists in "bullets".
 - For fees, taxes, laws and rules that change (Safaricom, KeNIC, KRA, ODPC, Google), tell the reader to confirm the current terms with that provider instead of stating figures.
+- The payment service is called M-Pesa. The reader is a business owner, not a programmer: explain what they get and what to ask for, never how the code or API works.
 - Do not state which documents, IDs, licences or registrations something requires, who is allowed to apply, or that something ranks higher on Google, unless this prompt says so. A wrong rule harms the reader: leave it out and tell them who to ask.
 - Do not wrap the JSON in markdown code fences. Output raw JSON only.`;
 
@@ -190,7 +189,7 @@ Requirements:
 
   let parsed;
   try {
-    parsed = JSON.parse(content);
+    parsed = JSON.parse(content.replace(/\u2011/g, "-"));
   } catch (err) {
     throw new Error(`Groq response was not valid JSON: ${err.message}\n${content.slice(0, 500)}`);
   }
@@ -201,6 +200,7 @@ function validateArticle(article) {
   const errors = [];
   if (!article.title || article.title.length < 10) errors.push("title missing or too short");
   if (!article.metaTitle) errors.push("metaTitle missing");
+  if (/\bM.?Pay\b/i.test(JSON.stringify(article))) errors.push("misnames M-Pesa");
   if (/(KES|KSh?s?)\.?\s?\d/i.test(JSON.stringify(article).replace(/KES 5,000/g, ""))) errors.push("states a price we have not confirmed");
   if (!article.metaDescription) errors.push("metaDescription missing");
   if (!article.excerpt) errors.push("excerpt missing");
