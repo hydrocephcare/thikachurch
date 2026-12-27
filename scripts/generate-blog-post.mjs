@@ -66,6 +66,37 @@ const TOPIC_POOL = [
   { topic: "Email vs WhatsApp as a primary contact channel for a Kenyan business site", category: "Marketing" },
   { topic: "What a school management portal adds beyond a public website", category: "Education Websites" },
   { topic: "Planning a website redesign without losing your Google rankings", category: "SEO" },
+  // Added December 2026 from Google's own search suggestions for Kenya. "search" is the phrase people type.
+  { topic: "Website design prices in Kenya: what changes the quote", search: "website design kenya prices", category: "Pricing & Planning" },
+  { topic: "Domain registration in Kenya: .co.ke or .com, and what to check before you buy", search: "domain registration in kenya", category: "Planning" },
+  { topic: "What the Daraja API does, explained for business owners", search: "daraja api", category: "E-Commerce" },
+  { topic: "M-Pesa STK Push on a website: how checkout works for the customer", search: "mpesa website integration", category: "E-Commerce" },
+  { topic: "How to start an online store in Kenya, step by step", search: "how to start an online store in kenya", category: "E-Commerce" },
+  { topic: "Website or Facebook page: which one a Kenyan business needs first", search: "website or facebook page for business", category: "Business Websites" },
+  { topic: "What website maintenance covers and how to compare quotes in Kenya", search: "website maintenance cost in kenya", category: "Pricing & Planning" },
+  { topic: "How long it takes to build a website, and what causes delays", search: "how long does it take to build a website", category: "Planning" },
+  { topic: "Local SEO in Kenya: how nearby customers find you on Google and Maps", search: "local seo kenya", category: "SEO" },
+  { topic: "How to choose a school management system in Kenya", search: "school management system kenya", category: "Web Applications" },
+  { topic: "E-commerce website prices in Kenya: the features that raise the cost", search: "ecommerce website price in kenya", category: "Pricing & Planning" },
+  { topic: "How to sell clothes and shoes online in Kenya", search: "how to sell clothes online in kenya", category: "E-Commerce" },
+  { topic: "SACCO websites: what members look for and what to keep secure", search: "sacco website", category: "Organisation Websites" },
+  { topic: "WhatsApp Business app or WhatsApp Business API: which one fits your business", search: "whatsapp business api kenya", category: "Marketing" },
+  { topic: "Business email on your own domain: why it matters and how to set it up", search: "business email kenya", category: "Planning" },
+  { topic: "Hotel websites in Kenya: taking direct bookings", search: "hotel websites in kenya", category: "Web Design" },
+  { topic: "Free websites: what you give up, and when free is enough", search: "free website kenya", category: "Pricing & Planning" },
+  { topic: "Point of sale and website together: keeping stock in step", search: "pos system kenya", category: "Web Applications" },
+  { topic: "Law firm websites in Kenya: what clients check before they call", search: "law firm websites in kenya", category: "Web Design" },
+  { topic: "Car sales websites: listings, photos and enquiries that work", search: "car sales website kenya", category: "Web Design" },
+  { topic: "NGO websites: what donors and partners expect to find", search: "ngo website examples", category: "Organisation Websites" },
+  { topic: "How to sell ebooks and digital products online in Kenya", search: "how to sell ebooks online in kenya", category: "E-Commerce" },
+  { topic: "Hospital and clinic websites: what patients need first", search: "hospital websites in kenya", category: "Web Design" },
+  { topic: "How much a church website costs, and what each budget covers", search: "how much does it cost to build a church website", category: "Pricing & Planning" },
+  { topic: "Google Ads or SEO: where a small Kenyan business should start", search: "google ads kenya", category: "Marketing" },
+  { topic: "Website redesign cost: when to repair and when to rebuild", search: "website redesign cost", category: "Pricing & Planning" },
+  { topic: "How to sell products online in Kenya without your own shop", search: "how to sell products online in kenya", category: "E-Commerce" },
+  { topic: "Tours and travel websites: from enquiry to paid booking", search: "tours and travel website", category: "Web Design" },
+  { topic: "Can AI build your business website? What it does well and where it falls short", search: "how long does it take to build a website with ai", category: "Web Development" },
+  { topic: "What to prepare before you hire a web developer in Kenya", search: "website developer kenya", category: "Planning" },
 ];
 
 function slugify(text) {
@@ -99,13 +130,13 @@ async function pickModel() {
   return fallback;
 }
 
-async function generateArticle(model, topic, category) {
+async function generateArticle(model, topic, category, search) {
   const systemPrompt = `You are a professional web development and SEO content writer for KenyaAdverts, a Kenyan web design and development agency (website: www.kenyaadverts.co.ke, WhatsApp: 0115 475 543, starter websites from KES 5,000). Write genuinely useful, specific, non-generic long-form articles.
 
 CRITICAL - do not fabricate specific numbers you cannot know are true: no invented KES price ranges for things you have not been given real data on (hosting costs, maintenance fees, SEO retainer costs, etc.), no invented percentage statistics ("X% of traffic is mobile"), no invented client names, testimonials, case studies, or survey results presented as real. Where a cost or stat would strengthen the article, either omit it, or clearly hedge it as a general industry pattern without a specific invented number (e.g. "hosting costs vary widely by provider and traffic" rather than "hosting costs KES 1,000-5,000/month"). The ONLY pricing fact you may state as fact is: KenyaAdverts starter websites begin from KES 5,000. Output ONLY valid JSON matching the exact schema given, no markdown fences, no commentary.`;
 
   const userPrompt = `Write a long-form blog article on this topic: "${topic}" (category: "${category}").
-
+${search ? `\nPeople find this article by searching Google for "${search}". Answer that search directly in the intro, and use the phrase naturally in the title and one heading. Do not repeat it unnaturally.\n` : ""}
 Return ONLY a JSON object with this exact shape:
 {
   "title": "string, compelling, specific, under 70 chars",
@@ -126,6 +157,8 @@ Requirements:
 - Total article length should be genuinely long-form: aim for 1100-1600 words across intro+sections+conclusion combined.
 - Be specific and practical, not generic filler. No invented statistics, client names or case studies presented as real unless clearly hypothetical.
 - Where naturally relevant, mention that KenyaAdverts builds this kind of thing and can be reached on WhatsApp, but don't force it into every section - at most 1-2 natural mentions.
+- Plain text only in every string: no markdown, no line breaks, no lists inside paragraphs. Put lists in "bullets".
+- For fees, taxes, laws and rules that change (Safaricom, KeNIC, KRA, ODPC, Google), tell the reader to confirm the current terms with that provider instead of stating figures.
 - Do not wrap the JSON in markdown code fences. Output raw JSON only.`;
 
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
@@ -168,6 +201,7 @@ function validateArticle(article) {
   const errors = [];
   if (!article.title || article.title.length < 10) errors.push("title missing or too short");
   if (!article.metaTitle) errors.push("metaTitle missing");
+  if (/(KES|KSh?s?)\.?\s?\d/i.test(JSON.stringify(article).replace(/KES 5,000/g, ""))) errors.push("states a price we have not confirmed");
   if (!article.metaDescription) errors.push("metaDescription missing");
   if (!article.excerpt) errors.push("excerpt missing");
   if (!Array.isArray(article.tags) || article.tags.length < 3) errors.push("tags missing or too few");
@@ -224,8 +258,17 @@ async function main() {
   const model = await pickModel();
   console.log(`Using model: ${model}`);
 
-  const article = await generateArticle(model, nextTopic.topic, nextTopic.category);
-  const validation = validateArticle(article);
+  let article;
+  let validation = { valid: false, errors: ["no attempt made"] };
+  for (let attempt = 1; attempt <= 3 && !validation.valid; attempt++) {
+    try {
+      article = await generateArticle(model, nextTopic.topic, nextTopic.category, nextTopic.search);
+      validation = validateArticle(article);
+    } catch (err) {
+      validation = { valid: false, errors: [err.message] };
+    }
+    if (!validation.valid) console.log(`Attempt ${attempt} rejected: ${validation.errors.join("; ")}`);
+  }
 
   if (!validation.valid) {
     console.error("Generated article failed validation:", validation.errors);
