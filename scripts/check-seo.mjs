@@ -11,7 +11,7 @@ const warnings = [];
 const sitemap = await readFile(resolve("dist/sitemap.xml"), "utf8");
 const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replace(SITE, ""));
 const known = new Set([...paths, "/admin"]);
-const { redirects } = JSON.parse(await readFile(resolve("vercel.json"), "utf8"));
+const redirects = (await readFile(resolve("dist/_redirects"), "utf8")).split(/\r?\n/).filter((line) => line.startsWith("/")).map((line) => { const [source, destination] = line.split(/\s+/); return { source, destination }; });
 const seen = { title: new Map(), description: new Map() };
 const decode = (text) => text.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 const linkedTo = new Set();

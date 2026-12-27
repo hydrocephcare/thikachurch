@@ -1,5 +1,5 @@
 // Turns the built app into one real HTML file per public URL, plus a 404 page
-// (served by Vercel with a true 404 status), an empty shell for /admin, and
+// (served by Cloudflare Pages with a true 404 status), an empty shell for /admin, and
 // the sitemap. Runs after both Vite builds; see "build" in package.json.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";

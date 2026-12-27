@@ -7,7 +7,7 @@ import { articles } from "@/lib/blogContent";
 import { blogPosts } from "@/lib/blogData";
 import { publicRoutes } from "@/lib/routes";
 import OrderPage from "@/pages/OrderPage";
-import vercel from "../../vercel.json";
+import redirectsFile from "../../public/_redirects?raw";
 
 describe("guides", () => {
   it("has a body for every listed guide", () => {
@@ -29,12 +29,14 @@ describe("addresses", () => {
   it("lists each page once", () => expect(new Set(paths).size).toBe(paths.length));
 
   it("redirects permanently, in one step, to real pages", () => {
-    const sources = vercel.redirects.map((redirect) => redirect.source);
-    for (const { source, destination, permanent } of vercel.redirects) {
-      expect(permanent, source).toBe(true);
+    const redirects = redirectsFile.split(/\r?\n/).filter((line) => line && !line.startsWith("#")).map((line) => line.split(/\s+/));
+    const sources = redirects.map(([source]) => source);
+    expect(redirects.length).toBeGreaterThan(20);
+    for (const [source, destination, status] of redirects) {
+      expect(status, source).toBe("301");
       expect(paths, source).toContain(destination);
       expect(sources, source).not.toContain(destination);
-      expect(paths).not.toContain(source);
+      expect(paths.filter((path) => (source.endsWith("*") ? path.startsWith(source.slice(0, -1)) : path === source))).toEqual([]);
     }
   });
 });

@@ -371,7 +371,7 @@ export const servicePages: Record<string, ServicePage> = {
     faqs: [
       {
         q: "Can the site handle breaking news traffic spikes?",
-        a: "That depends on hosting choice as much as the codebase, we build on modern hosting (such as Vercel) designed to handle sudden traffic increases, rather than a single shared server that falls over under load."
+        a: "That depends on hosting choice as much as the codebase, we build on modern hosting (such as Cloudflare) designed to handle sudden traffic increases, rather than a single shared server that falls over under load."
       },
       {
         q: "Do you build a content management system so non-technical staff can publish?",

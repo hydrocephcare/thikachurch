@@ -64,7 +64,7 @@ export const faqGroups: { category: string; items: Faq[] }[] = [
       },
       {
         q: "Do you help with hosting and domains?",
-        a: "Yes, we can guide you through domain registration and deployment, and advise on hosting that fits the project (for example, we use Vercel for several of our own and client projects)."
+        a: "Yes, we can guide you through domain registration and deployment, and advise on hosting that fits the project (for example, this website runs on Cloudflare)."
       }
     ]
   }

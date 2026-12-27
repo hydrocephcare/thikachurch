@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
 
-// Prerendered to dist/404.html, which Vercel serves with a real 404 status.
+// Prerendered to dist/404.html, which Cloudflare Pages serves with a real 404 status.
 export default function NotFound() {
   return (
     <section className="wrap py-24 md:py-32">
