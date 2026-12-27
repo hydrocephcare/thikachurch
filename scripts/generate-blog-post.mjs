@@ -66,8 +66,8 @@ const TOPIC_POOL = [
   { topic: "Email vs WhatsApp as a primary contact channel for a Kenyan business site", category: "Marketing" },
   { topic: "What a school management portal adds beyond a public website", category: "Education Websites" },
   { topic: "Planning a website redesign without losing your Google rankings", category: "SEO" },
+  // Leave out searches a service, town or pricing page already targets, or the two compete.
   // Added December 2026 from Google's own search suggestions for Kenya. "search" is the phrase people type.
-  { topic: "Website design prices in Kenya: what changes the quote", search: "website design kenya prices", category: "Pricing & Planning" },
   { topic: "Domain registration in Kenya: .co.ke or .com, and what to check before you buy", search: "domain registration in kenya", category: "Planning" },
   { topic: "What the Daraja API does, explained for business owners", search: "daraja api", category: "E-Commerce" },
   { topic: "M-Pesa STK Push on a website: how checkout works for the customer", search: "mpesa website integration", category: "E-Commerce" },
@@ -90,7 +90,6 @@ const TOPIC_POOL = [
   { topic: "NGO websites: what donors and partners expect to find", search: "ngo website examples", category: "Organisation Websites" },
   { topic: "How to sell ebooks and digital products online in Kenya", search: "how to sell ebooks online in kenya", category: "E-Commerce" },
   { topic: "Hospital and clinic websites: what patients need first", search: "hospital websites in kenya", category: "Web Design" },
-  { topic: "How much a church website costs, and what each budget covers", search: "how much does it cost to build a church website", category: "Pricing & Planning" },
   { topic: "Google Ads or SEO: where a small Kenyan business should start", search: "google ads kenya", category: "Marketing" },
   { topic: "Website redesign cost: when to repair and when to rebuild", search: "website redesign cost", category: "Pricing & Planning" },
   { topic: "How to sell products online in Kenya without your own shop", search: "how to sell products online in kenya", category: "E-Commerce" },
@@ -136,11 +135,11 @@ async function generateArticle(model, topic, category, search) {
 CRITICAL - do not fabricate specific numbers you cannot know are true: no invented KES price ranges for things you have not been given real data on (hosting costs, maintenance fees, SEO retainer costs, etc.), no invented percentage statistics ("X% of traffic is mobile"), no invented client names, testimonials, case studies, or survey results presented as real. Where a cost or stat would strengthen the article, either omit it, or clearly hedge it as a general industry pattern without a specific invented number (e.g. "hosting costs vary widely by provider and traffic" rather than "hosting costs KES 1,000-5,000/month"). The ONLY pricing fact you may state as fact is: KenyaAdverts starter websites begin from KES 5,000. Output ONLY valid JSON matching the exact schema given, no markdown fences, no commentary.`;
 
   const userPrompt = `Write a long-form blog article on this topic: "${topic}" (category: "${category}").
-${search ? `\nPeople find this article by searching Google for "${search}". Answer that search directly in the intro, and use the phrase naturally in the title and one heading. Do not repeat it unnaturally.\n` : ""}
+${search ? `\nPeople find this article by searching Google for "${search}". Answer that search directly in the intro, and use the phrase naturally in the title and one heading. Write it as correct English, never as a quoted search phrase.\n` : ""}
 Return ONLY a JSON object with this exact shape:
 {
   "title": "string, compelling, specific, under 70 chars",
-  "metaTitle": "string, under 60 chars, include KenyaAdverts",
+  "metaTitle": "string, under 60 chars, starts with the subject, ends with | KenyaAdverts",
   "metaDescription": "string, under 160 chars, compelling",
   "excerpt": "string, 1-2 sentences summarizing the article",
   "tags": ["4-6 relevant lowercase tags"],
