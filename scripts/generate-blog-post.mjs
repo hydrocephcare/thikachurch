@@ -158,6 +158,7 @@ Requirements:
 - Where naturally relevant, mention that KenyaAdverts builds this kind of thing and can be reached on WhatsApp, but don't force it into every section - at most 1-2 natural mentions.
 - Plain text only in every string: no markdown, no line breaks, no lists inside paragraphs. Put lists in "bullets".
 - For fees, taxes, laws and rules that change (Safaricom, KeNIC, KRA, ODPC, Google), tell the reader to confirm the current terms with that provider instead of stating figures.
+- Do not state which documents, IDs, licences or registrations something requires, who is allowed to apply, or that something ranks higher on Google, unless this prompt says so. A wrong rule harms the reader: leave it out and tell them who to ask.
 - Do not wrap the JSON in markdown code fences. Output raw JSON only.`;
 
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
