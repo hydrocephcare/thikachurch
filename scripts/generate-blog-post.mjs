@@ -189,7 +189,7 @@ Requirements:
 
   let parsed;
   try {
-    parsed = JSON.parse(content.replace(/\u2011/g, "-"));
+    parsed = JSON.parse(content.replace(/\u2011/g, "-").replace(/\bM[- ]?Pay\b/gi, "M-Pesa"));
   } catch (err) {
     throw new Error(`Groq response was not valid JSON: ${err.message}\n${content.slice(0, 500)}`);
   }
