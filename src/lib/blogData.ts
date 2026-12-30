@@ -15,6 +15,20 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "step-by-step-guide-to-start-an-online-store-in-kenya",
+    slug: "step-by-step-guide-to-start-an-online-store-in-kenya",
+    title: "Step-by-step guide to start an online store in Kenya",
+    metaTitle: "How to start an online store in Kenya | KenyaAdverts",
+    metaDescription: "Learn the exact steps to launch a successful online store in Kenya, from planning and registration to choosing a platform, payment integration and marketing.",
+    excerpt: "A practical, step-by-step roadmap for Kenyan entrepreneurs who want to sell products online, covering everything from business basics to website launch and promotion.",
+    category: "E-Commerce",
+    tags: ["e-commerce","kenya","online store","business","startup"],
+    readTime: "4 min",
+    publishedAt: "2026-12-30",
+    updatedAt: "2026-12-30",
+    featured: false,
+  },
+  {
     id: "domain-registration-in-kenya-coke-or-com-what-to-check-before-you-buy",
     slug: "domain-registration-in-kenya-coke-or-com-what-to-check-before-you-buy",
     title: "Domain registration in Kenya: .co.ke or .com? What to check before you buy",
